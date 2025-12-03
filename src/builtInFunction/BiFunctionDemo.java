@@ -1,0 +1,25 @@
+package builtInFunction;
+
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
+public class BiFunctionDemo {
+
+//    public static BiFunction<Integer, Integer, Integer> addFunction = (a, b) -> a + b;
+
+    public static BiFunction<Integer, Integer, Integer> addFunction =
+            Integer::sum;
+
+    public static BiFunction<Integer, Integer, Integer> subFunction = (a ,b) -> a - b;
+
+    public static void main(String[] args) {
+
+//        System.out.println(addFunction.apply(10, 15));
+//        System.out.println(subFunction.apply(15, 10));
+
+        Function<Integer, Integer> multiplyBy2 = x -> x * 2;
+        BiFunction<Integer, Integer, Integer> combine = addFunction.andThen(multiplyBy2);
+
+        System.out.println(combine.apply(10, 10));
+    }
+}
